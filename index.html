@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+}
+.container{
+  background:rgba(0,0,0,0.25);
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+}
+h1{margin-bottom:10px;}
+button{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+#yes{background:#ff4d6d;color:#fff;}
+#no{background:#444;color:#fff;position:relative;}
+.small{
+  font-size:12px;
+  opacity:0.8;
+}
+.hidden{display:none;}
+.gifts{
+  display:flex;
+  justify-content:space-around;
+  margin-top:20px;
+}
+.gift{
+  background:#fff;
+  color:#000;
+  width:80px;
+  height:80px;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:30px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="start">
+  <h1>Will you be my Valentine? ❤️</h1>
+  <button id="yes">YES</button>
+  <button id="no">NO</button>
+  <div class="small">No? summa click panni paru 😜</div>
+</div>
+
+<div class="container hidden" id="yesPage">
+  <h1>I knew it 😳❤️</h1>
+  <p>(cute shy animation place)</p>
+  <button id="surprise">Surprise 🎁</button>
+</div>
+
+<div class="container hidden" id="gifts">
+  <h2>Choose your surprise 🎁</h2>
+  <div class="gifts">
+    <div class="gift" onclick="alert('Photo + Song play')">📸</div>
+    <div class="gift" onclick="alert('Love Letter')">💌</div>
+    <div class="gift" onclick="alert('Its me, always yours 🤍')">🤍</div>
+  </div>
+  <p style="margin-top:15px;font-size:13px;">
+    Third gift: Its me and only for you.  
+    You can choose them anytime, because my love is always yours.
+  </p>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.left=Math.random()*100-50+"px";
+  noBtn.style.top=Math.random()*100-50+"px";
+});
+
+document.getElementById("yes").onclick=()=>{
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("yesPage").classList.remove("hidden");
+};
+
+document.getElementById("surprise").onclick=()=>{
+  document.getElementById("yesPage").classList.add("hidden");
+  document.getElementById("gifts").classList.remove("hidden");
+};
+</script>
+
+</body>
+</html>
